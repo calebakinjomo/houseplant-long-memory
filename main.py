@@ -19,9 +19,14 @@ def main() -> None:
     text = ENTRY
     if not (1 <= len(text) <= 200) or not text.strip():
         raise SystemExit("entry fails the 1-200 character gate")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry must be a single line")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text + "\n")
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="") as f:
+        if f.read() != text + "\n":
+            raise SystemExit("entry.txt failed its read-back check")
 
 
 if __name__ == "__main__":
